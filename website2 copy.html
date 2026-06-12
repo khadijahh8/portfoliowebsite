@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khadijah Mohammad · Creative Computing Archive</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="images/logo.png">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@300;400;500;600&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- DESIGN SYSTEM : archival / minimalist ---------- */
+    :root {
+      --background: 40 33% 98%;
+      --foreground: 0 0% 10%;
+      --card: 40 20% 94%;
+      --card-foreground: 0 0% 10%;
+      --popover: 40 33% 98%;
+      --popover-foreground: 0 0% 10%;
+      --primary: 0 0% 10%;
+      --primary-foreground: 40 33% 98%;
+      --secondary: 40 15% 92%;
+      --secondary-foreground: 0 0% 10%;
+      --muted: 40 15% 92%;
+      --muted-foreground: 0 0% 35%;
+      --accent: 350 75% 50%;
+      --accent-foreground: 40 33% 98%;
+      --border: 40 10% 88%;
+      --ring: 350 75% 50%;
+    }
+    .dark {
+      --background: 0 0% 8%;
+      --foreground: 40 20% 94%;
+      --card: 0 0% 11%;
+      --card-foreground: 40 20% 94%;
+      --popover: 0 0% 8%;
+      --popover-foreground: 40 20% 94%;
+      --primary: 40 20% 94%;
+      --primary-foreground: 0 0% 8%;
+      --secondary: 0 0% 14%;
+      --secondary-foreground: 40 20% 94%;
+      --muted: 0 0% 14%;
+      --muted-foreground: 0 0% 65%;
+      --accent: 350 75% 60%;
+      --accent-foreground: 0 0% 8%;
+      --border: 0 0% 18%;
+      --ring: 350 75% 55%;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      border-color: hsl(var(--border));
+    }
+    body {
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.3s ease, color 0.2s ease;
+      line-height: 1.5;
+      font-weight: 400;
+      position: relative;
+      background-attachment: fixed;
+    }
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    /* fun badge design */
+    .fun-badge {
+      background: linear-gradient(135deg, #f0f4ff 0%, #e8edf5 100%);
+      color: #1a2c3e;
+      font-weight: 600;
+      padding: 0.7rem 1.4rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid rgba(0,0,0,0.08);
+      cursor: default;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .fun-badge i {
+      font-size: 1rem;
+      color: #2c6280;
+    }
+    .fun-badge:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, #e6edff, #dfe6f0);
+      box-shadow: 0 10px 20px -8px rgba(0,0,0,0.25);
+      border-color: #a0bbda;
+    }
+    .dark .fun-badge {
+      background: linear-gradient(135deg, #2f3545, #262c3a);
+      color: #f0f3fc;
+      border-color: #4a5268;
+    }
+    .dark .fun-badge i {
+      color: #8ab3cf;
+    }
+    .dark .fun-badge:hover {
+      background: linear-gradient(135deg, #3a4153, #2f3545);
+      box-shadow: 0 10px 20px -8px rgba(0,0,0,0.4);
+    }
+
+    /* ===== INTERACTIVE RED BACKGROUND (subtle, mouse‑focused) ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 40%, rgba(220, 80, 100, 0.05), rgba(255, 255, 255, 0));
+      pointer-events: none;
+      z-index: -2;
+      animation: subtleBreathing 15s infinite alternate ease-in-out;
+    }
+    @keyframes subtleBreathing {
+      0% { opacity: 0.2; transform: scale(1); }
+      100% { opacity: 0.4; transform: scale(1.02); }
+    }
+    .blob {
+      position: fixed;
+      width: 30vmax;
+      height: 30vmax;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 70, 90, 0.12), rgba(255, 255, 255, 0));
+      filter: blur(50px);
+      pointer-events: none;
+      z-index: -1;
+      animation: floatSlow 25s infinite alternate;
+    }
+    .blob-1 {
+      top: -5vh;
+      left: -5vw;
+      width: 40vmax;
+      height: 40vmax;
+      animation-duration: 35s;
+    }
+    .blob-2 {
+      bottom: -10vh;
+      right: -5vw;
+      width: 35vmax;
+      height: 35vmax;
+      background: radial-gradient(circle, rgba(210, 75, 95, 0.1), rgba(255, 255, 255, 0));
+      animation-duration: 40s;
+      animation-direction: alternate-reverse;
+    }
+    .blob-3 {
+      display: none;
+    }
+    @keyframes floatSlow {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(2%, 2%) rotate(2deg); }
+    }
+    .mouse-glow {
+      position: fixed;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(220, 80, 100, 0.45), rgba(200, 70, 90, 0.1), rgba(255, 255, 255, 0));
+      filter: blur(20px);
+      pointer-events: none;
+      z-index: -1;
+      transition: transform 0.05s ease-out;
+      will-change: transform;
+    }
+    .dark .blob,
+    .dark .mouse-glow,
+    .dark body::before {
+      opacity: 0.7;
+    }
+    .dark .mouse-glow {
+      background: radial-gradient(circle, rgba(240, 100, 120, 0.55), rgba(220, 80, 100, 0.15), rgba(0, 0, 0, 0));
+      filter: blur(22px);
+    }
+    .dark .blob {
+      background: radial-gradient(circle, rgba(230, 90, 110, 0.2), rgba(0, 0, 0, 0));
+    }
+
+    /* navigation, cards, grids */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+      background-color: hsl(var(--background) / 0.85);
+      border-bottom: 1px solid hsl(var(--border));
+      padding: 1rem 0;
+    }
+    .nav-container {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, hsl(var(--foreground)), hsl(var(--accent)));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 450;
+      color: hsl(var(--foreground) / 0.8);
+      transition: 0.2s;
+      font-size: 0.95rem;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: hsl(var(--accent));
+      border-bottom-color: hsl(var(--accent));
+    }
+    .theme-toggle {
+      background: none;
+      border: 1px solid hsl(var(--border));
+      border-radius: 40px;
+      padding: 0.4rem 0.9rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover {
+      border-color: hsl(var(--accent));
+      color: hsl(var(--accent));
+    }
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 500;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 2px;
+      width: 56px;
+      height: 2px;
+      background: hsl(var(--accent));
+    }
+    .grid-2cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    .info-card {
+      background: hsl(var(--card));
+      border-radius: 1rem;
+      padding: 1.8rem;
+      border: 1px solid hsl(var(--border));
+      transition: all 0.2s;
+    }
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+    .badge {
+      background: hsl(var(--secondary));
+      color: hsl(var(--secondary-foreground));
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.25rem 0.9rem;
+      border-radius: 30px;
+      font-weight: 400;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      background: hsl(var(--card));
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid hsl(var(--border));
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: hsl(var(--accent) / 0.5);
+      box-shadow: 0 12px 24px -12px rgba(0,0,0,0.1);
+    }
+    .project-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      font-family: 'Cormorant Garamond', serif;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .project-tech {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: hsl(var(--muted-foreground));
+      margin: 0.5rem 0;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.8rem;
+    }
+    .photo-card {
+      background: hsl(var(--card));
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: 0.2s;
+      border: 1px solid hsl(var(--border));
+    }
+    .photo-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(0.1);
+      transition: filter 0.3s;
+    }
+    .photo-card:hover img {
+      filter: grayscale(0);
+    }
+    .photo-card p {
+      padding: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      text-align: center;
+    }
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .contact-info, .contact-form {
+      flex: 1;
+      background: hsl(var(--card));
+      border-radius: 1rem;
+      padding: 1.8rem;
+      border: 1px solid hsl(var(--border));
+    }
+    input, textarea {
+      width: 100%;
+      background: hsl(var(--background));
+      border: 1px solid hsl(var(--border));
+      padding: 0.75rem;
+      border-radius: 0.6rem;
+      font-family: 'Inter', monospace;
+      margin-bottom: 1rem;
+      color: hsl(var(--foreground));
+    }
+    .btn {
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      border: none;
+      padding: 0.6rem 1.6rem;
+      border-radius: 2rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid hsl(var(--border));
+      color: hsl(var(--foreground));
+    }
+    .btn-outline:hover {
+      border-color: hsl(var(--accent));
+      color: hsl(var(--accent));
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+      border-top: 1px solid hsl(var(--border));
+    }
+    .view-project-btn {
+      background: hsl(var(--accent));
+      color: white;
+      border: none;
+      transition: 0.2s;
+    }
+    .view-project-btn:hover {
+      background: hsl(var(--accent) / 0.8);
+      transform: translateY(-2px);
+    }
+    @media (max-width: 760px) {
+      .container { padding: 0 1.2rem; }
+      .section-title { font-size: 1.8rem; }
+    }
+    .vision-list li {
+      margin-bottom: 1rem;
+      display: flex;
+      gap: 0.8rem;
+    }
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      backdrop-filter: blur(5px);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: hsl(var(--background));
+      color: hsl(var(--foreground));
+      max-width: 600px;
+      width: 90%;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      position: relative;
+      animation: modalFadeIn 0.3s ease;
+      border: 1px solid hsl(var(--border));
+      box-shadow: 0 25px 40px rgba(0,0,0,0.2);
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 2rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: hsl(var(--muted-foreground));
+      transition: 0.2s;
+    }
+    .close-modal:hover {
+      color: hsl(var(--accent));
+    }
+    .modal-img {
+      width: 100%;
+      border-radius: 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid hsl(var(--border));
+    }
+    .modal-tech {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: hsl(var(--accent));
+      margin: 0.5rem 0;
+    }
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    @media (max-width: 900px) {
+      .credentials-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+    @media (max-width: 600px) {
+      .credentials-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    .dark .cert-img-wrapper {
+      background: #1a1a1a !important;
+    }
+  </style>
+</head>
+<body>
+<!-- Lowkey interactive red background -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+<div class="mouse-glow"></div>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <span class="logo">
+      <img src="images/blacklogo.png" alt="Logo" style="height: 32px; width: auto; vertical-align: middle; margin-right: 8px; border-radius: 50%;">
+      Khadijah M.
+    </span>
+    <ul class="nav-links">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#photo" class="nav-link">Photo</a></li>
+      <li><a href="#about" class="nav-link">About Me</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="darkModeToggle"><i class="fas fa-moon"></i> <span id="themeLabel">Dark</span></button>
+  </div>
+</nav>
+
+<main class="container">
+  <!-- HOME section -->
+  <section id="home">
+    <div style="padding: 1rem 0 2rem 0;">
+      <h1 style="font-size: 3.5rem; font-weight: 500; line-height: 1.2;">Khadijah Mohammad<span style="display: block; font-size: 1rem; font-family: 'JetBrains Mono'; margin-top: 1rem; color: hsl(var(--accent));">Creative Computing · Digital Craft</span></h1>
+      <div class="grid-2cols" style="margin-top: 2rem;">
+        <div>
+          <p style="font-size: 1.1rem; max-width: 90%;">Design-led developer & researcher. I build meaningful interfaces, interactive narratives, and human-centered tools — where code meets craft.</p>
+          <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="#projects" class="btn">View archive <i class="fas fa-arrow-right"></i></a>
+            <a href="#contact" class="btn btn-outline">Collaborate</a>
+          </div>
+        </div>
+        <div class="info-card" style="text-align: center;">
+          <img src="images/BSU LOGO_white border.png" alt="Bath Spa University Logo" 
+               style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;">
+          <div class="badge-list" style="justify-content: center;">
+            <span class="badge">Bath Spa University (RAK) 2026</span>
+          </div>
+          <p class="mono" style="margin-top: 1rem;">Creative Computing · major completed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO / archival moments -->
+  <section id="photo">
+    <h2 class="section-title">Visual Archive</h2>
+    <div class="photo-grid">
+      <div class="photo-card"><img src="images/coding.png" alt="code workshop"><p><i class="fas fa-code"></i> lab session · creative code</p></div>
+      <div class="photo-card"><img src="images/figma.png" alt="ui design"><p><i class="fas fa-pen-fancy"></i> ux / ui prototype</p></div>
+      <div class="photo-card"><img src="images/canva.png" alt="mobile app"><p><i class="fas fa-mobile-alt"></i> designs .canva</p></div>
+    </div>
+  </section>
+
+  <!-- ABOUT + EDUCATION + SKILLS -->
+  <section id="about">
+    <h2 class="section-title">Biography</h2>
+    <div class="about-text" style="background: hsl(var(--card)); border-left: 4px solid hsl(var(--accent)); padding: 1.5rem; border-radius: 0.8rem; margin-bottom: 2rem;">
+      <p>As a Creative Computing graduate, I have gained hands-on experience in designing and developing websites, mobile applications, and interactive digital experiences. Throughout my studies, I explored areas such as UX/UI design, digital storytelling, game development, and front-end development, building a strong foundation in both creativity and technology. I am excited to apply my skills to real-world projects, contribute to innovative teams, and continue growing as a digital designer and developer.</p>
+    </div>
+    <div class="grid-2cols">
+      <div class="info-card">
+        <h3><i class="fas fa-graduation-cap"></i> Academic background</h3>
+        <p><strong>Bath Spa University (RAK Campus)</strong> <br>BA Creative Computing · 2026</p>
+        <div class="badge-list" style="display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.5rem;">
+          <span class="badge fun-badge"><i class="fas fa-code"></i> Web Dev I & II</span>
+          <span class="badge fun-badge"><i class="fas fa-laptop-code"></i> Code Lab I & II</span>
+          <span class="badge fun-badge"><i class="fas fa-palette"></i> Digital Visual Design</span>
+          <span class="badge fun-badge"><i class="fas fa-lightbulb"></i> Ideation & UX Design</span>
+          <span class="badge fun-badge"><i class="fas fa-gamepad"></i> Indie Game Design</span>
+          <span class="badge fun-badge"><i class="fas fa-mobile-alt"></i> Smartphone Apps</span>
+          <span class="badge fun-badge"><i class="fas fa-brain"></i> Machine Learning</span>
+          <span class="badge fun-badge"><i class="fas fa-shield-alt"></i> Cybersecurity</span>
+          <span class="badge fun-badge"><i class="fas fa-microchip"></i> Creative Computing</span>
+          <span class="badge fun-badge"><i class="fas fa-flask"></i> Creative Incubator</span>
+          <span class="badge fun-badge"><i class="fas fa-plug"></i> Physical Computing</span>
+          <span class="badge fun-badge"><i class="fas fa-search"></i> Research Project</span>
+          <span class="badge fun-badge"><i class="fas fa-globe"></i> Tomorrow’s Web</span>
+          <span class="badge fun-badge"><i class="fas fa-users"></i> Creative Industry Challenge</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3><i class="fas fa-cogs"></i> Technical toolkit</h3>
+        <div class="badge-list">
+          <span class="badge fun-badge"><i class="fab fa-android"></i> Kotlin/Android Studio</span>
+          <span class="badge fun-badge"><i class="fab fa-figma"></i> Figma</span>
+          <span class="badge fun-badge"><i class="fab fa-python"></i> Python/Tkinter</span>
+          <span class="badge fun-badge"><i class="fas fa-comment-dots"></i> Dialogflow</span>
+          <span class="badge fun-badge"><i class="fas fa-cube"></i> Unity</span>
+          <span class="badge fun-badge"><i class="fas fa-chalkboard"></i> p5.js</span>
+          <span class="badge fun-badge"><i class="fab fa-css3-alt"></i> Tailwind</span>
+          <span class="badge fun-badge"><i class="fab fa-git-alt"></i> Git/GitHub</span>
+          <span class="badge fun-badge"><i class="fab fa-canva"></i> Canva</span>
+          <span class="badge fun-badge"><i class="fas fa-table"></i> Excel / Google Sheets</span>
+          <span class="badge fun-badge"><i class="fas fa-database"></i> Airtable</span>
+          <span class="badge fun-badge"><i class="fas fa-tasks"></i> Notion</span>
+        </div>
+        <h3 style="margin-top: 1rem;">Languages</h3>
+        <div class="badge-list">
+          <span class="badge fun-badge">JavaScript/TypeScript</span>
+          <span class="badge fun-badge">Java</span>
+          <span class="badge fun-badge">Kotlin</span>
+          <span class="badge fun-badge">CSS/HTML</span>
+          <span class="badge fun-badge">Python</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS section (modal triggered) -->
+  <section id="projects">
+    <h2 class="section-title">Case studies / Projects</h2>
+    <div class="projects-grid" id="projectsGrid">
+      <!-- Project 1 - Watch.it -->
+      <div class="project-card" data-title="Watch.it · streaming UI" data-tech="HTML/CSS · responsive architecture" data-desc="Fully responsive streaming platform layout with emphasis on typography and adaptive grids." data-image="images/spider man website 2.png" data-link="https://spiderman-github-d2jryi3eg-khadijahs-projects-0f5eb141.vercel.app/">
+        <img src="images/spider man website 2.png" alt="Watch.it streaming website preview" style="width: 100%; border-radius: 0.8rem; margin-bottom: 1rem; object-fit: cover; aspect-ratio: 16/9;">
+        <div class="project-title"><i class="fas fa-film"></i> Watch.it · streaming UI</div>
+        <div class="project-tech">HTML/CSS · responsive architecture</div>
+        <div class="project-desc">Fully responsive streaming platform layout with emphasis on typography and adaptive grids.</div>
+        <button class="btn view-project-btn" style="margin-top: 1rem; width: 100%;">Click to view project →</button>
+      </div>
+      <!-- Project 2 - KittyCare -->
+      <div class="project-card" data-title="KittyCare" data-tech="Kotlin · Android Studio" data-desc="Companion app for cat owners: user input forms, gallery picker, care tips display, and custom splash animation." data-image="images/kitty.png" data-link="https://youtu.be/uaeE4JN7ydw?si=GvtvTuQKHDNwn8kL">
+        <img src="images/kitty app.png" alt="KittyCare Android app screenshot" style="width: 100%; border-radius: 0.8rem; margin-bottom: 1rem; object-fit: cover; aspect-ratio: 16/9;">
+        <div class="project-title"><i class="fas fa-cat"></i> KittyCare</div>
+        <div class="project-tech">Kotlin · Android Studio</div>
+        <div class="project-desc">Companion app for cat owners: gallery picker, care tips, custom splash animation & user forms.</div>
+        <button class="btn view-project-btn" style="margin-top: 1rem; width: 100%;">Click to view project →</button>
+      </div>
+      <!-- Project 3 - MindMate -->
+      <div class="project-card" data-title="MindMate · wellness chatbot" data-tech="Dialogflow · NLP" data-desc="AI mental health assistant designed with empathetic conversational flows, mood tracking, and resource suggestions." data-image="images/chatbot.png" data-link="https://youtu.be/Pmw_X-7wtlI?si=QYLEYzGASOKm4Nq1">
+        <img src="images/chatbot.png" alt="MindMate chatbot interface" style="width: 100%; border-radius: 0.8rem; margin-bottom: 1rem; object-fit: cover; aspect-ratio: 16/9;">
+        <div class="project-title"><i class="fas fa-comment-dots"></i> MindMate · wellness chatbot</div>
+        <div class="project-tech">Dialogflow · NLP</div>
+        <div class="project-desc">AI mental health assistant with empathetic conversational flows and mood tracking.</div>
+        <button class="btn view-project-btn" style="margin-top: 1rem; width: 100%;">Click to view project →</button>
+      </div>
+      <!-- Project 4 - UX Case Study (Jink) -->
+      <div class="project-card" data-title="UX Case Study" data-tech="Figma · user research" data-desc="Smart alarm app with customizable alarms, intuitive navigation, and an accessible user interface." data-image="images/appdesin.png" data-link="https://www.figma.com/design/evLpfWkH3tWCbbqrIaA4bz/Rizzy-app-wireframe?t=VhioNI51wwEzpGWH-1">
+        <img src="images/appdesin.png" alt="Jink UX redesign wireframes" style="width: 100%; border-radius: 0.8rem; margin-bottom: 1rem; object-fit: cover; aspect-ratio: 16/9;">
+        <div class="project-title"><i class="fas fa-chalkboard-user"></i> UX Case Study (Jink)</div>
+        <div class="project-tech">Figma · user research</div>
+        <div class="project-desc">Smart alarm app with customizable alarms, intuitive navigation, and an accessible user interface.</div>
+        <button class="btn view-project-btn" style="margin-top: 1rem; width: 100%;">Click to view project →</button>
+      </div>
+      <!-- Project 5 - Yoyoyoga -->
+      <div class="project-card" data-title="Yoyoyoga" data-tech="HTML/CSS · live link" data-desc="Calm, minimal yoga website. Semantic HTML + modular CSS, fully responsive." data-image="images/yoga.png" data-link="https://khadijahh8.github.io/Yoyoyoga-/">
+        <img src="images/yoyo.png" alt="Yoyoyoga website homepage" style="width: 100%; border-radius: 0.8rem; margin-bottom: 1rem; object-fit: cover; aspect-ratio: 16/9;">
+        <div class="project-title"><i class="fas fa-spa"></i> Yoyoyoga</div>
+        <div class="project-tech">HTML/CSS · live link</div>
+        <div class="project-desc">Calm, minimal yoga website. Semantic HTML + modular CSS, responsive wellness experience.</div>
+        <button class="btn view-project-btn" style="margin-top: 1rem; width: 100%;">Click to view project →</button>
+      </div>
+      <!-- Project 6 - ML research model -->
+      <div class="project-card" data-title="ML research model" data-tech="Python · Pandas · Scikit-learn" data-desc="Built predictive model from custom dataset: data preprocessing, feature engineering, model training, and evaluation." data-image="images/machine learning.png" data-link="https://www.kaggle.com/code/khadijahassan7/social-media-affect-on-trauma-responses">
+        <img src="images/machine learning.png" alt="Machine learning model visualization" style="width: 100%; border-radius: 0.8rem; margin-bottom: 1rem; object-fit: cover; aspect-ratio: 16/9;">
+        <div class="project-title"><i class="fas fa-robot"></i> ML research model</div>
+        <div class="project-tech">Python · Pandas · Scikit-learn</div>
+        <div class="project-desc">Built predictive model from custom dataset: preprocessing, training, evaluation (Jupyter).</div>
+        <button class="btn view-project-btn" style="margin-top: 1rem; width: 100%;">Click to view project →</button>
+      </div>
+      <!-- Project 7 - Research: Social media & trauma -->
+      <div class="project-card" data-title="Research: Social media & trauma" data-tech="qualitative analysis" data-desc="Investigating digital influence on young adult mental well-being, emotional support, and collective awareness." data-image="images/socailmedia.png" data-link="https://docs.google.com/document/d/1SqjD7cJnbxhDpDlsFpwn5gXR2Fo_GrehGsnn1T200w4/edit?tab=t.0#heading=h.c0pey913hlph">
+        <img src="images/reasearch.png" alt="Research report cover" style="width: 100%; border-radius: 0.8rem; margin-bottom: 1rem; object-fit: cover; aspect-ratio: 16/9;">
+        <div class="project-title"><i class="fas fa-brain"></i> Research: Social media & trauma</div>
+        <div class="project-tech">qualitative analysis</div>
+        <div class="project-desc">Investigating digital influence on young adult mental well-being and collective awareness.</div>
+        <button class="btn view-project-btn" style="margin-top: 1rem; width: 100%;">Click to view project →</button>
+      </div>
+      <!-- Project 8 - BookWeb + AI -->
+      <div class="project-card" data-title="BookWeb + AI" data-tech="VSCode · API integration" data-desc="Interactive book-themed platform with AI chatbot and immersive narrative design." data-image="images/bookfinal.png" data-link="https://khadijahh8.github.io/book-try/">
+        <img src="images/bookwebsite.png" alt="BookWeb AI platform preview" style="width: 100%; border-radius: 0.8rem; margin-bottom: 1rem; object-fit: cover; aspect-ratio: 16/9;">
+        <div class="project-title"><i class="fas fa-book"></i> BookWeb + AI</div>
+        <div class="project-tech">VSCode · API integration</div>
+        <div class="project-desc">Interactive book-themed platform with AI chatbot and immersive narrative design.</div>
+        <button class="btn view-project-btn" style="margin-top: 1rem; width: 100%;">Click to view project →</button>
+      </div>
+      <!-- Project 9 - PC2026 Portfolio Project -->
+      <div class="project-card" data-title="PC2026 Portfolio Project" data-tech="Creative Computing · Documentation" data-desc="A comprehensive portfolio project for the Creative Computing course, showcasing skills in physical computing, creative coding, and project documentation." data-image="images/finalproject.png" data-link="https://docs.google.com/document/d/1CYNXJfExxVjc9MyeczRYC4TPVL_hpgip/edit">
+        <img src="images/finalproject.png" alt="PC2026 Portfolio Project" style="width: 100%; border-radius: 0.8rem; margin-bottom: 1rem; object-fit: cover; aspect-ratio: 16/9;">
+        <div class="project-title"><i class="fas fa-folder-open"></i> PC2026 Portfolio Project</div>
+        <div class="project-tech">Creative Computing · Documentation</div>
+        <div class="project-desc">Comprehensive portfolio project demonstrating skills in creative computing, physical computing, and digital design.</div>
+        <button class="btn view-project-btn" style="margin-top: 1rem; width: 100%;">Click to view project →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS (fixed links) -->
+  <section>
+    <h2 class="section-title">Credentials</h2>
+    <div class="projects-grid credentials-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+      <!-- 1. Python Tkinter -->
+      <div class="info-card">
+        <div class="cert-img-wrapper" style="background: #f0f0f0; border-radius: 0.5rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; min-height: 220px;">
+          <img src="images/Python.png" alt="Python Tkinter Certificate" style="width:100%; height: auto; max-height: 220px; object-fit: contain; border-radius: 0.5rem;">
+        </div>
+        <i class="fas fa-certificate" style="color: hsl(var(--accent));"></i>
+        <h3>Python Tkinter</h3>
+        <p class="mono">Certificate of completion</p>
+        <a href="https://www.mygreatlearning.com/certificate/YVYBNEDM" class="project-link" style="font-size: 0.75rem; display: inline-block; margin-top: 0.5rem;" target="_blank">View credential →</a>
+      </div>
+      <!-- 2. Python Intermediate -->
+      <div class="info-card">
+        <div class="cert-img-wrapper" style="background: #f0f0f0; border-radius: 0.5rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; min-height: 220px;">
+          <img src="images/webC.jpg" alt="Python Intermediate Certificate" style="width:100%; height: auto; max-height: 220px; object-fit: contain; border-radius: 0.5rem;">
+        </div>
+        <i class="fab fa-python"></i>
+        <h3>Python Intermediate</h3>
+        <p class="mono">solo learn · advanced programming</p>
+        <a href="https://www.sololearn.com/en/certificates/CC-LPVUAH3G" class="project-link" style="font-size: 0.75rem; display: inline-block; margin-top: 0.5rem;" target="_blank">View credential →</a>
+      </div>
+      <!-- 3. Responsive Web Design -->
+      <div class="info-card">
+        <div class="cert-img-wrapper" style="background: #f0f0f0; border-radius: 0.5rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; min-height: 220px;">
+          <img src="images/Responsive.png" alt="Responsive Web Design Certificate" style="width:100%; height: auto; max-height: 220px; object-fit: contain; border-radius: 0.5rem;">
+        </div>
+        <i class="fas fa-mobile-alt"></i>
+        <h3>Responsive Web Design</h3>
+        <p class="mono">certified</p>
+        <a href="https://www.linkedin.com/learning/certificates/e7f8caa52eaa1ab0551c4bf3622d6fc7335ab6a9ee5c94b2c1b69fc9b27d43aa?u=42543748" class="project-link" style="font-size: 0.75rem; display: inline-block; margin-top: 0.5rem;" target="_blank">View credential →</a>
+      </div>
+      <!-- 4. CBT for Anxiety -->
+      <div class="info-card">
+        <div class="cert-img-wrapper" style="background: #f0f0f0; border-radius: 0.5rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; min-height: 220px;">
+          <img src="images/Therapy.png" alt="CBT for Anxiety Certificate" style="width:100%; height: auto; max-height: 220px; object-fit: contain; border-radius: 0.5rem;">
+        </div>
+        <i class="fas fa-heartbeat"></i>
+        <h3>CBT for Anxiety</h3>
+        <p class="mono">mental wellbeing</p>
+        <a href="https://alison.com/user/pdf/4414/1" class="project-link" style="font-size: 0.75rem; display: inline-block; margin-top: 0.5rem;" target="_blank">View credential →</a>
+      </div>
+      <!-- 5. Machine Learning Intro -->
+      <div class="info-card">
+        <div class="cert-img-wrapper" style="background: #f0f0f0; border-radius: 0.5rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; min-height: 220px;">
+          <img src="images/MachinelearningC.png" alt="Machine Learning Intro Certificate" style="width:100%; height: auto; max-height: 220px; object-fit: contain; border-radius: 0.5rem;">
+        </div>
+        <i class="fas fa-chart-line"></i>
+        <h3>Machine Learning Intro</h3>
+        <p class="mono">Model Building Certificate</p>
+        <a href="https://www.kaggle.com/learn/certification/khadijahassan7/intro-to-machine-learning" class="project-link" style="font-size: 0.75rem; display: inline-block; margin-top: 0.5rem;" target="_blank">View credential →</a>
+      </div>
+      <!-- 6. Brand Collaboration -->
+      <div class="info-card">
+        <div class="cert-img-wrapper" style="background: #f0f0f0; border-radius: 0.5rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; min-height: 220px;">
+          <img src="images/online.png" alt="Brand Collaboration Certificate" style="width:100%; height: auto; max-height: 220px; object-fit: contain; border-radius: 0.5rem;">
+        </div>
+        <i class="fas fa-building" style="color: hsl(var(--accent));"></i>
+        <h3>Creative Industry Partner</h3>
+        <p class="mono">Certificate of Excellence · Brand Collaboration</p>
+        <a href="#your-brand-collab-link" class="project-link" style="font-size: 0.75rem; display: inline-block; margin-top: 0.5rem;" target="_blank">View credential →</a>
+      </div>
+      <!-- 7. Certificate of Academic Excellence - Bath Spa University -->
+      <div class="info-card">
+        <div class="cert-img-wrapper" style="background: #f0f0f0; border-radius: 0.5rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; min-height: 220px;">
+          <img src="images/academic excellence.png" alt="Certificate of Academic Excellence" style="width:100%; height: auto; max-height: 220px; object-fit: contain; border-radius: 0.5rem;">
+        </div>
+        <i class="fas fa-award" style="color: hsl(var(--accent));"></i>
+        <h3>Certificate of Academic Excellence</h3>
+        <p class="mono">Bath Spa University · Semester 4 · A Grade</p>
+        <a href="https://www.linkedin.com/posts/khadija-mohammad-143793335_academic-excellence-certificate-for-a-in-ugcPost-7393711157968175104-SNSD/?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAFRMkgMBfZ4v8GeZOgCN8jSzE7pWsBn05jI" class="project-link" style="font-size: 0.75rem; display: inline-block; margin-top: 0.5rem;" target="_blank">View credential →</a>
+      </div>
+      <!-- 8. Introduction to Cybersecurity - Cisco -->
+      <div class="info-card">
+        <div class="cert-img-wrapper" style="background: #f0f0f0; border-radius: 0.5rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; min-height: 220px;">
+          <img src="images/cybersecurity.png" alt="Cisco Cybersecurity Certificate" style="width:100%; height: auto; max-height: 220px; object-fit: contain; border-radius: 0.5rem;">
+        </div>
+        <i class="fas fa-shield-alt" style="color: hsl(var(--accent));"></i>
+        <h3>Introduction to Cybersecurity</h3>
+        <p class="mono">Cisco Networking Academy · 05 Mar 2026</p>
+        <a href="https://www.netacad.com/certificates/?issuanceId=e55ec3fc-e97e-42ea-8707-710693b1d88a" class="project-link" style="font-size: 0.75rem; display: inline-block; margin-top: 0.5rem;" target="_blank">View credential →</a>
+      </div>
+      <!-- 9. Digital Forensics Essentials - Great Learning -->
+      <div class="info-card">
+        <div class="cert-img-wrapper" style="background: #f0f0f0; border-radius: 0.5rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; min-height: 220px;">
+          <img src="images/digital forensic certificate.png" alt="Digital Forensics Essentials" style="width:100%; height: auto; max-height: 220px; object-fit: contain; border-radius: 0.5rem;">
+        </div>
+        <i class="fas fa-search" style="color: hsl(var(--accent));"></i>
+        <h3>Digital Forensics Essentials</h3>
+        <p class="mono">Great Learning · 08 May 2026</p>
+        <a href="https://www.mygreatlearning.com/certificate/DXQWSZIM" class="project-link" style="font-size: 0.75rem; display: inline-block; margin-top: 0.5rem;" target="_blank">View credential →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION + CONTACT -->
+  <div class="grid-2cols" style="margin: 2rem 0 3rem;">
+    <div class="info-card">
+      <h3><i class="fas fa-eye"></i> Creative manifesto</h3>
+      <ul class="vision-list">
+        <li><i class="fas fa-mobile-alt accent-text"></i> Build interfaces that make everyday life easier.</li>
+        <li><i class="fas fa-chalkboard-user accent-text"></i> Continuous growth in UI/UX & creative tech.</li>
+        <li><i class="fas fa-palette accent-text"></i> Functional, beautiful, accessible experiences.</li>
+        <li><i class="fas fa-handshake accent-text"></i> Collaborate for positive social impact.</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3><i class="fas fa-map-pin"></i> Current focus</h3>
+      <p>Exploring the intersection of tangible interfaces and mental wellbeing. Currently prototyping physical computing projects and expanding AI-driven narrative design.</p>
+      <div class="badge-list">
+        <span class="badge">Physical computing</span>
+        <span class="badge">Generative AI</span>
+        <span class="badge">Creative coding</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT section (fixed, single instance) -->
+  <section id="contact">
+    <h2 class="section-title">Correspondence</h2>
+    <div class="contact-flex">
+      <div class="contact-info">
+        <i class="fas fa-envelope fa-2x" style="color: hsl(var(--accent));"></i>
+        <h3>Reach the archive</h3>
+        <p><i class="fas fa-phone-alt"></i> +971 556680845</p>
+        <p><i class="fas fa-envelope"></i> khadijahassan777b@gmail.com</p>
+        <div style="margin-top: 1.5rem; display: flex; gap: 1.2rem;">
+          <a href="https://github.com/khadijahh8" target="_blank" style="color: inherit;"><i class="fab fa-github fa-2x"></i></a>
+          <a href="https://www.linkedin.com/in/khadija-mohammad-143793335/" target="_blank" style="color: inherit;"><i class="fab fa-linkedin fa-2x"></i></a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send a note</h3>
+        <form id="portfolioForm" action="https://formspree.io/f/xbdegjbp" method="POST">
+          <input type="text" name="name" placeholder="Full name" required>
+          <input type="email" name="email" placeholder="Email address" required>
+          <textarea name="message" rows="3" placeholder="Project idea / collaboration" required></textarea>
+          <button type="submit" class="btn" style="width:100%;">Send <i class="fas fa-paper-plane"></i></button>
+          <div id="formStatus" style="margin-top: 1rem; font-size:0.8rem;"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="mono">Khadijah Mohammad · Creative Computing archive · built with archival precision</p>
+  <p class="mono" style="margin-top: 0.5rem;">© 2026 — digital craft & interaction design</p>
+</footer>
+
+<!-- Modal structure -->
+<div id="projectModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <img id="modalImage" src="" alt="Project preview" class="modal-img">
+    <h2 id="modalTitle"></h2>
+    <p class="modal-tech" id="modalTech"></p>
+    <p id="modalDesc"></p>
+    <a href="#" id="modalLink" class="btn" target="_blank">Visit Project <i class="fas fa-external-link-alt"></i></a>
+  </div>
+</div>
+
+<script>
+// Theme toggle – dark mode is now default
+const toggleBtn = document.getElementById('darkModeToggle');
+const themeLabel = document.getElementById('themeLabel');
+
+function setTheme(theme) {
+  if (theme === 'dark') {
+    document.documentElement.classList.add('dark');
+    localStorage.setItem('theme', 'dark');
+    themeLabel.innerHTML = 'Light';   // button says "Light" because you can switch to light
+  } else {
+    document.documentElement.classList.remove('dark');
+    localStorage.setItem('theme', 'light');
+    themeLabel.innerHTML = 'Dark';    // button says "Dark" because you can switch to dark
+  }
+}
+
+
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'light') {
+  setTheme('light');
+} else {
+
+  setTheme('dark');
+}
+
+toggleBtn.addEventListener('click', () => {
+  const isDark = document.documentElement.classList.contains('dark');
+  setTheme(isDark ? 'light' : 'dark');
+});
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-link');
+  function updateActive() {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      const sectionBottom = sectionTop + section.offsetHeight;
+      if (window.scrollY >= sectionTop && window.scrollY < sectionBottom) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+    });
+  }
+  window.addEventListener('scroll', updateActive);
+  window.addEventListener('load', updateActive);
+
+  // Smooth anchor scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // Modal logic
+  const modal = document.getElementById('projectModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalTech = document.getElementById('modalTech');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalImage = document.getElementById('modalImage');
+  const modalLink = document.getElementById('modalLink');
+  const closeBtn = document.querySelector('.close-modal');
+  const projectCards = document.querySelectorAll('.project-card');
+  projectCards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      const title = card.getAttribute('data-title');
+      const tech = card.getAttribute('data-tech');
+      const desc = card.getAttribute('data-desc');
+      const image = card.getAttribute('data-image');
+      const link = card.getAttribute('data-link');
+      modalTitle.textContent = title;
+      modalTech.textContent = tech;
+      modalDesc.textContent = desc;
+      modalImage.src = image;
+      modalLink.href = link;
+      modal.style.display = 'flex';
+    });
+  });
+  closeBtn.onclick = () => { modal.style.display = 'none'; };
+  window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+  window.onkeydown = (e) => { if (e.key === 'Escape' && modal.style.display === 'flex') modal.style.display = 'none'; };
+
+  // Formspree AJAX submission
+  const form = document.getElementById('portfolioForm');
+  if(form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const statusDiv = document.getElementById('formStatus');
+      statusDiv.innerHTML = '<span style="color: hsl(var(--accent));">Sending...</span>';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+        if(response.ok) {
+          statusDiv.innerHTML = '<span style="color: hsl(var(--accent));">✓ Message sent! I’ll reply soon.</span>';
+          form.reset();
+          setTimeout(() => statusDiv.innerHTML = '', 5000);
+        } else {
+          statusDiv.innerHTML = '<span style="color: red;">✶ Error, please try again.</span>';
+        }
+      } catch(error) {
+        statusDiv.innerHTML = '<span style="color: red;">✶ Network error. Try again later.</span>';
+      }
+    });
+  }
+
+  // Mouse glow
+  const mouseGlow = document.querySelector('.mouse-glow');
+  if (mouseGlow) {
+    document.addEventListener('mousemove', (e) => {
+      mouseGlow.style.transform = `translate(${e.clientX - 80}px, ${e.clientY - 80}px)`;
+    });
+  }
+</script>
+
+
+
+
+<!-- Chatbot Widget -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<div id="chatbot-widget">
+  <div id="chatbot-toggle" class="chatbot-toggle">
+    <i class="fas fa-comment-dots"></i>
+  </div>
+  <div id="chatbot-window" class="chatbot-window">
+    <div class="chatbot-header">
+      <span>Ask me anything</span>
+      <button id="chatbot-close" class="chatbot-close-btn">&times;</button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="message bot">
+        👋 Hi! I'm Khadijah's virtual assistant. Ask me about my projects, skills, or experience.
+      </div>
+    </div>
+    <div class="chatbot-questions" id="chatbot-questions">
+      <button class="q-btn" data-question="What is your background in creative computing?">🎓 Background</button>
+      <button class="q-btn" data-question="Tell me about your Watch.it project.">🎬 Watch.it</button>
+      <button class="q-btn" data-question="What did you do for KittyCare app?">🐱 KittyCare</button>
+      <button class="q-btn" data-question="Explain your MindMate wellness chatbot.">🧠 MindMate</button>
+      <button class="q-btn" data-question="What is your UX case study about?">📱 UX Case Study</button>
+      <button class="q-btn" data-question="What is Yoyoyoga website?">🧘 Yoyoyoga</button>
+      <button class="q-btn" data-question="Describe your machine learning research.">🤖 ML Research</button>
+      <button class="q-btn" data-question="What did you research about social media and trauma?">📊 Research</button>
+      <button class="q-btn" data-question="What is the PC2026 Portfolio Project?">📁 PC2026</button>
+      <button class="q-btn" data-question="What technical tools and languages do you use?">🛠️ Tech stack</button>
+      <button class="q-btn" data-question="What certificates do you have?">📜 Certificates</button>
+      <button class="q-btn" data-question="How can I contact you?">✉️ Contact</button>
+    </div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatbot-input" placeholder="Ask a question... (e.g., 'What is KittyCare?')">
+      <button id="chatbot-send"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Chatbot styles – matches your theme */
+  #chatbot-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    font-family: 'Inter', sans-serif;
+  }
+  .chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    background: hsl(var(--accent));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: all 0.2s ease;
+    color: white;
+    font-size: 28px;
+  }
+  .chatbot-toggle:hover {
+    transform: scale(1.05);
+    background: hsl(var(--accent) / 0.85);
+  }
+  .chatbot-window {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 350px;
+    max-width: calc(100vw - 40px);
+    background: hsl(var(--background));
+    border: 1px solid hsl(var(--border));
+    border-radius: 20px;
+    box-shadow: 0 20px 35px -10px rgba(0,0,0,0.2);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    background-color: hsl(var(--background) / 0.95);
+  }
+  .chatbot-window.show {
+    display: flex;
+    animation: slideUp 0.2s ease;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .chatbot-header {
+    background: hsl(var(--accent));
+    padding: 12px 16px;
+    color: white;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chatbot-header span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+  }
+  .chatbot-close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .chatbot-messages {
+    padding: 16px;
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .message {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+  .message.bot {
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .message.user {
+    background: hsl(var(--accent));
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .chatbot-questions {
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px solid hsl(var(--border));
+    border-bottom: 1px solid hsl(var(--border));
+    max-height: 200px;
+    overflow-y: auto;
+  }
+  .q-btn {
+    background: hsl(var(--secondary));
+    border: none;
+    border-radius: 40px;
+    padding: 6px 14px;
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+    transition: 0.2s;
+    color: hsl(var(--secondary-foreground));
+  }
+  .q-btn:hover {
+    background: hsl(var(--accent));
+    color: white;
+  }
+  .chatbot-input-area {
+    display: flex;
+    padding: 12px;
+    gap: 8px;
+    background: hsl(var(--background));
+  }
+  #chatbot-input {
+    flex: 1;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: 40px;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    font-family: 'Inter', sans-serif;
+    color: hsl(var(--foreground));
+  }
+  #chatbot-send {
+    background: hsl(var(--accent));
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  #chatbot-send:hover {
+    background: hsl(var(--accent) / 0.8);
+  }
+  .dark .chatbot-window {
+    background: hsl(var(--background) / 0.95);
+  }
+  .dark .message.bot {
+    background: #2a2f3a;
+  }
+  .dark .q-btn {
+    background: #2a2f3a;
+    color: #eef2ff;
+  }
+  .dark .chatbot-input-area {
+    background: hsl(var(--background));
+  }
+  @media (max-width: 500px) {
+    .chatbot-window {
+      width: 300px;
+      right: -10px;
+    }
+    .chatbot-toggle {
+      width: 50px;
+      height: 50px;
+      font-size: 24px;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    // ----- Predefined Q&A (based on your portfolio) -----
+    const answers = {
+      "background": "I recently graduated from Bath Spa University (RAK Campus) with a BA in Creative Computing. I have hands-on experience in web development, mobile apps (Kotlin), UX/UI design, game dev, machine learning, and physical computing. I love blending design and code to create meaningful digital experiences.",
+      "watch.it": "Watch.it is a fully responsive streaming website layout built with HTML/CSS. It focuses on typography, adaptive grids, and works perfectly on mobile, tablet, and desktop. You can view the live link via the project modal.",
+      "kittycare": "KittyCare is an Android app built with Kotlin in Android Studio. It helps cat owners with care tips, image selection from gallery, input forms, and a custom splash animation. There's a demo video link in the project.",
+      "mindmate": "MindMate is an AI‑powered wellness chatbot built with Dialogflow and integrated into an Android app. It provides empathetic conversations, mood tracking, and mental health resources.",
+      "ux": "My UX case study redesigned the Jink app/website. I conducted user research, created wireframes and high‑fidelity prototypes in Figma, improved usability and accessibility, and focused on mobile navigation.",
+      "yoyoyoga": "Yoyoyoga is a calm, responsive yoga website I designed and developed with HTML/CSS. It has a serene visual style, semantic HTML, and is fully responsive – live at https://khadijahh8.github.io/Yoyoyoga-/.",
+      "ml": "I built a machine learning model using Python, Pandas, and Scikit‑learn in a Jupyter Notebook. The project involved preprocessing a custom dataset, feature engineering, and training a model to make meaningful predictions. You can see the Kaggle notebook linked in the project card.",
+      "research": "My research project investigates how social media influences trauma response in young adults. It looks at emotional support, awareness, and mental well‑being using qualitative analysis. The full document is linked in the project.",
+      "pc2026": "The PC2026 Portfolio Project documents my creative computing journey, including physical computing experiments, creative coding, and project documentation. It’s a comprehensive overview of my skills and process – the Google Doc link is available in the projects section.",
+      "techstack": "I use Kotlin/Android Studio, Figma, Python/Tkinter, Dialogflow, Unity, p5.js, Tailwind, Git/GitHub, Canva, Excel/Sheets, Airtable, and Notion. My main languages are JavaScript/TypeScript, Java, Kotlin, CSS/HTML, and Python.",
+      "certificates": "I have earned certificates in: Python Tkinter (Great Learning), Python Intermediate (SoloLearn), Responsive Web Design (LinkedIn), CBT for Anxiety (Alison), Machine Learning Intro (Kaggle), Academic Excellence (Bath Spa University), Introduction to Cybersecurity (Cisco), and Digital Forensics Essentials (Great Learning). All links are in the Credentials section.",
+      "contact": "You can reach me via the contact form on this page, email me at khadijahassan777b@gmail.com, or call +971 556680845. I'm also on GitHub (khadijahh8) and LinkedIn (Khadija Mohammad)."
+    };
+
+    function getAnswer(questionText) {
+      const lower = questionText.toLowerCase();
+      if (lower.includes("background") || lower.includes("creative computing")) return answers.background;
+      if (lower.includes("watch.it") || lower.includes("watch")) return answers["watch.it"];
+      if (lower.includes("kittycare") || lower.includes("cat")) return answers.kittycare;
+      if (lower.includes("mindmate") || lower.includes("chatbot")) return answers.mindmate;
+      if (lower.includes("ux case") || lower.includes("jink")) return answers.ux;
+      if (lower.includes("yoyoyoga") || lower.includes("yoga")) return answers.yoyoyoga;
+      if (lower.includes("machine learning") || lower.includes("ml")) return answers.ml;
+      if (lower.includes("research") || lower.includes("trauma") || lower.includes("social media")) return answers.research;
+      if (lower.includes("pc2026") || lower.includes("portfolio project")) return answers.pc2026;
+      if (lower.includes("tool") || lower.includes("language") || lower.includes("tech stack")) return answers.techstack;
+      if (lower.includes("certificate") || lower.includes("credential")) return answers.certificates;
+      if (lower.includes("contact") || lower.includes("email") || lower.includes("phone")) return answers.contact;
+      return "I'm not sure about that. Please ask about my projects (Watch.it, KittyCare, MindMate, etc.), skills, certificates, or how to contact me.";
+    }
+
+    // DOM elements
+    const toggle = document.getElementById('chatbot-toggle');
+    const windowDiv = document.getElementById('chatbot-window');
+    const closeBtn = document.getElementById('chatbot-close');
+    const messagesDiv = document.getElementById('chatbot-messages');
+    const input = document.getElementById('chatbot-input');
+    const sendBtn = document.getElementById('chatbot-send');
+    const questionBtns = document.querySelectorAll('.q-btn');
+
+    function addMessage(text, sender) {
+      const msgDiv = document.createElement('div');
+      msgDiv.classList.add('message', sender === 'bot' ? 'bot' : 'user');
+      msgDiv.innerHTML = text.replace(/\n/g, '<br>');
+      messagesDiv.appendChild(msgDiv);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function botReply(questionText) {
+      const answer = getAnswer(questionText);
+      setTimeout(() => {
+        addMessage(answer, 'bot');
+      }, 300);
+    }
+
+    // Event: open/close widget
+    toggle.addEventListener('click', () => {
+      windowDiv.classList.toggle('show');
+    });
+    closeBtn.addEventListener('click', () => {
+      windowDiv.classList.remove('show');
+    });
+
+    // Handle predefined question buttons
+    questionBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = btn.getAttribute('data-question');
+        addMessage(q, 'user');
+        botReply(q);
+      });
+    });
+
+    // Handle send button / enter key
+    function sendUserQuestion() {
+      const q = input.value.trim();
+      if (q === "") return;
+      addMessage(q, 'user');
+      botReply(q);
+      input.value = "";
+    }
+    sendBtn.addEventListener('click', sendUserQuestion);
+    input.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendUserQuestion();
+    });
+
+    // Optional: close if click outside? not needed but we keep it simple.
+  })();
+</script>
+
+</body>
+</html>
